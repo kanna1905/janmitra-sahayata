@@ -1,0 +1,286 @@
+/* Premium fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+  /* Primary: deep navy (trustworthy) */
+  --primary: 220 22% 12%; /* deep navy */
+  --primary-foreground: 0 0% 98%;
+  --primary-glow: 220 22% 22%;
+
+  /* Accent: warm gold for civic/official accent */
+  --accent-gold: 45 95% 55%;
+  --accent-gold-foreground: 0 0% 10%;
+
+  /* Secondary / success: deep teal */
+  --secondary: 152 60% 28%;
+  --secondary-foreground: 0 0% 100%;
+
+    /* Warm neutral tones */
+    --muted: 30 20% 96%;
+    --muted-foreground: 30 10% 40%;
+
+    /* Accent blue - trustworthy */
+    --accent: 220 90% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Warm amber for warnings */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 90%;
+    --input: 30 15% 90%;
+    --ring: 28 100% 60%;
+
+    --radius: 0.75rem;
+    
+    /* Custom gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(152 60% 38%) 100%);
+  --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent-gold)) 100%);
+    --gradient-card: linear-gradient(to bottom, hsl(0 0% 100%), hsl(30 20% 98%));
+    
+    /* Shadows */
+  --shadow-soft: 0 6px 24px -6px hsl(var(--primary) / 0.12);
+  --shadow-strong: 0 14px 50px -12px hsl(var(--primary) / 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+  --primary: 220 22% 18%;
+  --primary-foreground: 0 0% 98%;
+  --primary-glow: 220 22% 28%;
+
+  --secondary: 152 60% 32%;
+  --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 10% 15%;
+    --muted-foreground: 30 10% 65%;
+
+    --accent: 220 90% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 28 100% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-image:
+      radial-gradient(60rem 30rem at 80% -10%, hsl(var(--primary) / 0.09), transparent),
+      radial-gradient(50rem 25rem at -10% 10%, hsl(var(--accent-gold) / 0.07), transparent),
+      linear-gradient(to bottom, hsl(0 0% 100%), hsl(var(--muted)));
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+  
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary)) hsl(var(--muted));
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.6);
+    border-radius: 999px;
+    border: 2px solid hsl(var(--muted));
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-strong {
+    box-shadow: var(--shadow-strong);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Premium UI helpers */
+  .glass {
+    background: hsl(var(--card) / 0.65);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .hover-elevate {
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .hover-elevate:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .btn-fancy {
+    background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent-gold)) 100%);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 10px 30px -10px hsl(var(--primary) / .28);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn-fancy:hover {
+    filter: brightness(1.02);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px -10px hsl(var(--primary) / .5);
+  }
+  .btn-fancy:active {
+    transform: translateY(0);
+  }
+  
+  .card-raise {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card-raise:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  /* Hero helpers */
+  .hero-title-shadow {
+    text-shadow: 0 6px 18px rgba(10, 25, 47, 0.18);
+  }
+  .hero-clamp {
+    line-height: 0.92;
+  }
+}

@@ -1,0 +1,35 @@
+# Blueprint for deploying the Janmitra Sahayata application on Render.
+# See https://render.com/docs/blueprint-spec for more info.
+
+services:
+  # Frontend - Static Site
+  - name: janmitra-sahayata-frontend
+    type: static
+    # The frontend is in the root directory
+    rootDir: .
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    # Add a rewrite rule to handle client-side routing (for SPA)
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        # This will automatically use the URL of the backend service
+        fromService:
+          type: web
+          name: janmitra-sahayata-backend
+          property: url
+
+  # Backend - Web Service
+  - name: janmitra-sahayata-backend
+    type: web
+    env: node
+    # The backend is in the 'backend' subdirectory
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20 # Or your desired Node.js version
